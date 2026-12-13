@@ -7,7 +7,7 @@ This Tool Is Meant To Be OpenSource And Redistributed Freely
 
 
 Please Note Only Use This On Targets You Have Permissions To Test On
-The Creator Claims No Responsibility For Any Misuse Of This Tool
+The Creators Claims No Responsibility For Any Misuse Of This Tool
 
 
 A Few Use Cases Include 

@@ -15,3 +15,8 @@ A Few Use Cases Include
 Checking Own Webapps For Exposed Keys
 Checking Authorized Sites For Keys For Bug Bounty
 ```
+
+
+How To Run:
+
+python3 apiscrap.py 

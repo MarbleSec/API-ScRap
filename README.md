@@ -522,4 +522,4 @@ If you discover exposed credentials:
 ## Footer
 
 **robust by magicianslime**  
-https://githhub.magicianKaif
+https://githhub/magicianKaif

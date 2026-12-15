@@ -52,7 +52,7 @@ No third-party packages are required.
 ## Project layout
 
 ```text
-apiscrap/
+API-ScRap/
   __init__.py
   __main__.py
   cli.py
@@ -85,8 +85,6 @@ apiscrap/
     ...               # unit tests (mocked)
 ```
 
-A backward-compatible wrapper may also exist at the project root as `apiscrap.py`.
-
 ---
 
 ## Installation
@@ -97,30 +95,30 @@ Clone/copy the project and run it with Python:
 
 ```bash
 cd /path/to/project-root
-python3 -m apiscrap --help
+python3 -m API-ScRap --help
 ```
 
 ### Important: run location
 
-If you are **inside** the `apiscrap/` package directory, this may fail:
+If you are **inside** the `API-ScRap/` package directory, this may fail:
 
 ```bash
-python3 -m apiscrap --help
+python3 -m API-ScRap --help
 # -> No module named apiscrap
 ```
 
-Run it from the **parent/project root directory** that contains the `apiscrap` package:
+Run it from the **parent/project root directory** that contains the `API-ScRap` package:
 
 ```bash
-cd /path/to/Downloads   # example: parent folder containing apiscrap/
-python3 -m apiscrap --help
+cd /path/to/Downloads   # example: parent folder containing API-ScRap/
+python3 -m API-ScRap --help
 ```
 
 Or use the wrapper script (if present in the project root):
 
 ```bash
 cd /path/to/project-root
-python3 apiscrap.py --help
+python3 API-ScRap --help
 ```
 
 ---
@@ -152,7 +150,7 @@ You can also pass scope entries directly via `--scope`.
 ### 3) Run a detection-only scan (default)
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f authorized_urls.txt \
   --scope-file authorized_hosts.txt
 ```
@@ -162,7 +160,7 @@ This detects candidates and writes masked generic findings, but **does not** per
 ### 4) Run with same-origin asset discovery
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f authorized_urls.txt \
   --scope-file authorized_hosts.txt \
   --discover-assets \
@@ -173,7 +171,7 @@ python3 -m apiscrap \
 ### 5) Run with live validation (opt-in)
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f authorized_urls.txt \
   --scope-file authorized_hosts.txt \
   --validate \
@@ -187,7 +185,7 @@ Only keys validated as `AUTHENTICATED` are written to `found_llm_keys.txt`.
 ## Usage
 
 ```bash
-python3 -m apiscrap [urls ...] [options]
+python3 -m API-ScRap [urls ...] [options]
 ```
 
 You can provide URLs as positional arguments and/or via `-f/--file`.
@@ -197,13 +195,13 @@ You can provide URLs as positional arguments and/or via `-f/--file`.
 #### Scan a single URL (in scope)
 
 ```bash
-python3 -m apiscrap https://example.com --scope example.com
+python3 -m API-ScRap https://example.com --scope example.com
 ```
 
 #### Scan multiple URLs + custom thread/timeout settings
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   https://example.com https://example.com/app.js \
   --scope example.com \
   --threads 10 \
@@ -213,7 +211,7 @@ python3 -m apiscrap \
 #### Use a file of URLs and a file of scope hosts
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f authorized_urls.txt \
   --scope-file authorized_hosts.txt
 ```
@@ -221,7 +219,7 @@ python3 -m apiscrap \
 #### Include custom regex for generic secret hunting
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f authorized_urls.txt \
   --scope-file authorized_hosts.txt \
   --regex 'MYCOMPANY_[A-Z0-9]{20,}'
@@ -230,7 +228,7 @@ python3 -m apiscrap \
 #### Scan discovered same-origin assets and source maps (in scope)
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f authorized_urls.txt \
   --scope-file authorized_hosts.txt \
   --discover-assets \
@@ -242,7 +240,7 @@ python3 -m apiscrap \
 #### Validate detected LLM keys (opt-in)
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f authorized_urls.txt \
   --scope-file authorized_hosts.txt \
   --validate \
@@ -252,15 +250,15 @@ python3 -m apiscrap \
 #### Overwrite or append existing outputs (explicit only)
 
 ```bash
-python3 -m apiscrap -f authorized_urls.txt --scope-file authorized_hosts.txt --overwrite
+python3 -m API-ScRap -f authorized_urls.txt --scope-file authorized_hosts.txt --overwrite
 # or
-python3 -m apiscrap -f authorized_urls.txt --scope-file authorized_hosts.txt --append
+python3 -m API-ScRap -f authorized_urls.txt --scope-file authorized_hosts.txt --append
 ```
 
 #### Authorized internal assessment (private network targets)
 
 ```bash
-python3 -m apiscrap \
+python3 -m API-ScRap \
   -f internal_urls.txt \
   --scope-file internal_scope.txt \
   --allow-private-networks
@@ -440,7 +438,7 @@ Read-only/lightweight checks (best effort):
 
 ## Scope and safety model
 
-`apiscrap` is designed to reduce accidental out-of-scope scanning:
+`API-ScRap` is designed to reduce accidental out-of-scope scanning:
 
 - Scope is **required** (`--scope` or `--scope-file`)
 - Only hosts/domains matching the allowlist are scanned
@@ -470,10 +468,10 @@ Read-only/lightweight checks (best effort):
 
 ## Testing
 
-Run the unit tests from the project root (the directory containing the `apiscrap` package):
+Run the unit tests from the project root (the directory containing the `API-ScRap` package):
 
 ```bash
-python3 -m unittest discover -s apiscrap/tests -p 'test_*.py'
+python3 -m unittest discover -s API-ScRap/tests -p 'test_*.py'
 ```
 
 The tests use mocked HTTP/validation behavior and do not require real provider API keys.
@@ -482,12 +480,12 @@ The tests use mocked HTTP/validation behavior and do not require real provider A
 
 ## Troubleshooting
 
-### `No module named apiscrap`
-You are likely running the command from inside the `apiscrap/` package directory. Change to the parent/project root and rerun:
+### `No module named API-ScRap`
+You are likely running the command from inside the `API-ScRap/` package directory. Change to the parent/project root and rerun:
 
 ```bash
 cd ..
-python3 -m apiscrap --help
+python3 -m API-ScRap --help
 ```
 
 ### `Authorized scope is required...`
